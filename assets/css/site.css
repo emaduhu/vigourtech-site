@@ -121,6 +121,29 @@ main {
     color: var(--ink);
 }
 
+.language-switch {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.2rem;
+    padding: 0.25rem;
+    border: 1px solid rgba(19, 34, 56, 0.12);
+    border-radius: 999px;
+    background: rgba(255, 255, 255, 0.66);
+}
+
+.language-switch a {
+    min-width: 2.25rem;
+    padding: 0.45rem 0.6rem;
+    border-radius: 999px;
+    text-align: center;
+    font-size: 0.78rem;
+}
+
+.language-switch a.active {
+    color: #fff;
+    background: var(--ink);
+}
+
 .button,
 .button-secondary,
 .button-sm {
