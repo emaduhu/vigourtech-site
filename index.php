@@ -6,8 +6,8 @@ require __DIR__ . '/includes/site.php';
 
 render_header(
     $site,
-    'VigourTech | IT Services & Software Development',
-    'VigourTech provides software development, IT assistance, infrastructure support, and digital transformation services for growing businesses.'
+    'IT Services, Software Development & Website Design in Tanzania',
+    'VigourTech provides software development, website design, IT support, infrastructure setup, cPanel deployment, and digital transformation services for growing businesses in Tanzania and beyond.'
 );
 
 render_hero(

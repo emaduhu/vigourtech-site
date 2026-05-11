@@ -1,0 +1,148 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9"
+        xmlns:xhtml="http://www.w3.org/1999/xhtml">
+    <url>
+        <loc>https://vigourtech.net/</loc>
+        <lastmod>2026-05-11</lastmod>
+        <changefreq>weekly</changefreq>
+        <priority>1.0</priority>
+        <xhtml:link rel="alternate" hreflang="en" href="https://vigourtech.net/"/>
+        <xhtml:link rel="alternate" hreflang="sw" href="https://vigourtech.net/sw"/>
+    </url>
+    <url>
+        <loc>https://vigourtech.net/about</loc>
+        <lastmod>2026-05-11</lastmod>
+        <changefreq>monthly</changefreq>
+        <priority>0.8</priority>
+        <xhtml:link rel="alternate" hreflang="en" href="https://vigourtech.net/about"/>
+        <xhtml:link rel="alternate" hreflang="sw" href="https://vigourtech.net/sw/about"/>
+    </url>
+    <url>
+        <loc>https://vigourtech.net/services</loc>
+        <lastmod>2026-05-11</lastmod>
+        <changefreq>weekly</changefreq>
+        <priority>0.95</priority>
+        <xhtml:link rel="alternate" hreflang="en" href="https://vigourtech.net/services"/>
+        <xhtml:link rel="alternate" hreflang="sw" href="https://vigourtech.net/sw/services"/>
+    </url>
+    <url>
+        <loc>https://vigourtech.net/solutions</loc>
+        <lastmod>2026-05-11</lastmod>
+        <changefreq>monthly</changefreq>
+        <priority>0.8</priority>
+        <xhtml:link rel="alternate" hreflang="en" href="https://vigourtech.net/solutions"/>
+        <xhtml:link rel="alternate" hreflang="sw" href="https://vigourtech.net/sw/solutions"/>
+    </url>
+    <url>
+        <loc>https://vigourtech.net/projects</loc>
+        <lastmod>2026-05-11</lastmod>
+        <changefreq>monthly</changefreq>
+        <priority>0.75</priority>
+        <xhtml:link rel="alternate" hreflang="en" href="https://vigourtech.net/projects"/>
+        <xhtml:link rel="alternate" hreflang="sw" href="https://vigourtech.net/sw/projects"/>
+    </url>
+    <url>
+        <loc>https://vigourtech.net/faq</loc>
+        <lastmod>2026-05-11</lastmod>
+        <changefreq>monthly</changefreq>
+        <priority>0.7</priority>
+        <xhtml:link rel="alternate" hreflang="en" href="https://vigourtech.net/faq"/>
+        <xhtml:link rel="alternate" hreflang="sw" href="https://vigourtech.net/sw/faq"/>
+    </url>
+    <url>
+        <loc>https://vigourtech.net/contact</loc>
+        <lastmod>2026-05-11</lastmod>
+        <changefreq>monthly</changefreq>
+        <priority>0.9</priority>
+        <xhtml:link rel="alternate" hreflang="en" href="https://vigourtech.net/contact"/>
+        <xhtml:link rel="alternate" hreflang="sw" href="https://vigourtech.net/sw/contact"/>
+    </url>
+    <url>
+        <loc>https://vigourtech.net/privacy</loc>
+        <lastmod>2026-05-11</lastmod>
+        <changefreq>yearly</changefreq>
+        <priority>0.35</priority>
+        <xhtml:link rel="alternate" hreflang="en" href="https://vigourtech.net/privacy"/>
+        <xhtml:link rel="alternate" hreflang="sw" href="https://vigourtech.net/sw/privacy"/>
+    </url>
+    <url>
+        <loc>https://vigourtech.net/terms</loc>
+        <lastmod>2026-05-11</lastmod>
+        <changefreq>yearly</changefreq>
+        <priority>0.35</priority>
+        <xhtml:link rel="alternate" hreflang="en" href="https://vigourtech.net/terms"/>
+        <xhtml:link rel="alternate" hreflang="sw" href="https://vigourtech.net/sw/terms"/>
+    </url>
+    <url>
+        <loc>https://vigourtech.net/sw</loc>
+        <lastmod>2026-05-11</lastmod>
+        <changefreq>weekly</changefreq>
+        <priority>0.9</priority>
+        <xhtml:link rel="alternate" hreflang="en" href="https://vigourtech.net/"/>
+        <xhtml:link rel="alternate" hreflang="sw" href="https://vigourtech.net/sw"/>
+    </url>
+    <url>
+        <loc>https://vigourtech.net/sw/about</loc>
+        <lastmod>2026-05-11</lastmod>
+        <changefreq>monthly</changefreq>
+        <priority>0.75</priority>
+        <xhtml:link rel="alternate" hreflang="en" href="https://vigourtech.net/about"/>
+        <xhtml:link rel="alternate" hreflang="sw" href="https://vigourtech.net/sw/about"/>
+    </url>
+    <url>
+        <loc>https://vigourtech.net/sw/services</loc>
+        <lastmod>2026-05-11</lastmod>
+        <changefreq>weekly</changefreq>
+        <priority>0.9</priority>
+        <xhtml:link rel="alternate" hreflang="en" href="https://vigourtech.net/services"/>
+        <xhtml:link rel="alternate" hreflang="sw" href="https://vigourtech.net/sw/services"/>
+    </url>
+    <url>
+        <loc>https://vigourtech.net/sw/solutions</loc>
+        <lastmod>2026-05-11</lastmod>
+        <changefreq>monthly</changefreq>
+        <priority>0.75</priority>
+        <xhtml:link rel="alternate" hreflang="en" href="https://vigourtech.net/solutions"/>
+        <xhtml:link rel="alternate" hreflang="sw" href="https://vigourtech.net/sw/solutions"/>
+    </url>
+    <url>
+        <loc>https://vigourtech.net/sw/projects</loc>
+        <lastmod>2026-05-11</lastmod>
+        <changefreq>monthly</changefreq>
+        <priority>0.7</priority>
+        <xhtml:link rel="alternate" hreflang="en" href="https://vigourtech.net/projects"/>
+        <xhtml:link rel="alternate" hreflang="sw" href="https://vigourtech.net/sw/projects"/>
+    </url>
+    <url>
+        <loc>https://vigourtech.net/sw/faq</loc>
+        <lastmod>2026-05-11</lastmod>
+        <changefreq>monthly</changefreq>
+        <priority>0.65</priority>
+        <xhtml:link rel="alternate" hreflang="en" href="https://vigourtech.net/faq"/>
+        <xhtml:link rel="alternate" hreflang="sw" href="https://vigourtech.net/sw/faq"/>
+    </url>
+    <url>
+        <loc>https://vigourtech.net/sw/contact</loc>
+        <lastmod>2026-05-11</lastmod>
+        <changefreq>monthly</changefreq>
+        <priority>0.85</priority>
+        <xhtml:link rel="alternate" hreflang="en" href="https://vigourtech.net/contact"/>
+        <xhtml:link rel="alternate" hreflang="sw" href="https://vigourtech.net/sw/contact"/>
+    </url>
+    <url>
+        <loc>https://vigourtech.net/sw/privacy</loc>
+        <lastmod>2026-05-11</lastmod>
+        <changefreq>yearly</changefreq>
+        <priority>0.3</priority>
+        <xhtml:link rel="alternate" hreflang="en" href="https://vigourtech.net/privacy"/>
+        <xhtml:link rel="alternate" hreflang="sw" href="https://vigourtech.net/sw/privacy"/>
+    </url>
+    <url>
+        <loc>https://vigourtech.net/sw/terms</loc>
+        <lastmod>2026-05-11</lastmod>
+        <changefreq>yearly</changefreq>
+        <priority>0.3</priority>
+        <xhtml:link rel="alternate" hreflang="en" href="https://vigourtech.net/terms"/>
+        <xhtml:link rel="alternate" hreflang="sw" href="https://vigourtech.net/sw/terms"/>
+    </url>
+</urlset>

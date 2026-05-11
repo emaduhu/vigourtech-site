@@ -6,8 +6,8 @@ require __DIR__ . '/includes/site.php';
 
 render_header(
     $site,
-    'VigourTech | Huduma za IT na Uundaji wa Programu',
-    'VigourTech hutoa huduma za uundaji wa programu, msaada wa IT, miundombinu, tovuti, na maboresho ya kidijitali kwa biashara zinazokua.',
+    'Huduma za IT, Utengenezaji wa Software na Tovuti Tanzania',
+    'VigourTech hutoa huduma za utengenezaji wa software, tovuti, msaada wa IT, cPanel deployment, miundombinu, na maboresho ya kidijitali kwa biashara Tanzania na nje.',
     'sw'
 );
 
@@ -16,8 +16,8 @@ render_hero(
     'Huduma za kisasa za IT kwa biashara zenye malengo makubwa.',
     'VigourTech hutengeneza mifumo ya biashara, husaidia shughuli za kila siku, huboresha miundombinu, na kusaidia timu kukua kwa maamuzi sahihi ya teknolojia.',
     [
-        ['href' => '/contact', 'label' => 'Anza Mradi', 'class' => 'button'],
-        ['href' => '/services', 'label' => 'Tazama Huduma', 'class' => 'button-secondary'],
+        ['href' => '/sw/contact', 'label' => 'Anza Mradi', 'class' => 'button'],
+        ['href' => '/sw/services', 'label' => 'Tazama Huduma', 'class' => 'button-secondary'],
     ],
     [
         ['value' => '24/7', 'label' => 'upatikanaji wa msaada wa IT'],
@@ -125,7 +125,7 @@ render_hero(
             <span class="eyebrow">Unahitaji pa kuanzia?</span>
             <h2>Tunaweza kusaidia kama unahitaji tovuti, custom software, au msaada wa kila siku wa IT.</h2>
             <p>Baadhi ya wateja huanza na tovuti ya kampuni. Wengine huhitaji support desk, admin tools, hosting setup, business email, au kusafisha mifumo iliyopo. Kazi inaweza kuwa ndogo au kukua kuwa roadmap kubwa ya kidijitali.</p>
-            <a class="button" href="/contact">Eleza Mahitaji Yako</a>
+            <a class="button" href="/sw/contact">Eleza Mahitaji Yako</a>
         </div>
     </div>
 </section>

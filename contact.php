@@ -55,8 +55,8 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
 
 render_header(
     $site,
-    'Contact',
-    'Contact VigourTech for software development, IT support, website delivery, and business technology consulting.'
+    'Contact VigourTech for IT Services and Software Development',
+    'Contact VigourTech for software development, IT support, website design, cPanel deployment, infrastructure help, and business technology consulting.'
 );
 ?>
 <section class="page-hero">

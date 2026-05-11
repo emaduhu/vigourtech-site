@@ -6,7 +6,7 @@ require __DIR__ . '/includes/site.php';
 
 render_header(
     $site,
-    'Terms of Service',
+    'Terms of Service for Website, Apps and Software Services',
     'Read the VigourTech terms for websites, apps, platforms, software services, and client engagements.'
 );
 ?>

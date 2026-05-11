@@ -6,8 +6,8 @@ require __DIR__ . '/includes/site.php';
 
 render_header(
     $site,
-    'Projects',
-    'View representative VigourTech project categories across websites, internal systems, support improvements, and digital operations.'
+    'Website, Software and IT Support Project Examples',
+    'View representative VigourTech project categories across business websites, internal software systems, IT support improvements, and digital operations.'
 );
 ?>
 <section class="page-hero">

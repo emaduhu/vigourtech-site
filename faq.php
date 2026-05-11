@@ -6,8 +6,8 @@ require __DIR__ . '/includes/site.php';
 
 render_header(
     $site,
-    'FAQ',
-    'Frequently asked questions about VigourTech services, support approach, deployments, and project engagement.'
+    'IT Services, Website and Software Development FAQ',
+    'Frequently asked questions about VigourTech software development, website design, IT support, cPanel deployment, and project engagement.'
 );
 ?>
 <section class="page-hero">

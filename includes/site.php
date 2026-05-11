@@ -7,7 +7,8 @@ $site = [
     'domain' => 'https://vigourtech.net',
     'email' => 'support@vigourtech.net',
     'phone' => '+255 752 160 150',
-    'tagline' => 'Software development, IT support, infrastructure, and digital operations that keep businesses moving.',
+    'tagline' => 'Software development, IT support, website design, infrastructure, and digital operations for growing businesses.',
+    'keywords' => 'VigourTech, IT services Tanzania, software development Tanzania, website design Tanzania, IT support, cPanel deployment, business software, digital transformation',
     'nav' => [
         '/' => 'Home',
         '/about' => 'About',
@@ -18,6 +19,11 @@ $site = [
         '/contact' => 'Contact',
     ],
 ];
+
+function absolute_url(array $site, string $path): string
+{
+    return $path === '/' ? $site['domain'] : $site['domain'] . $path;
+}
 
 function current_path(): string
 {
@@ -33,14 +39,30 @@ function render_header(array $site, string $title, string $description, string $
 {
     $path = current_path();
     $canonical = $path === '/' ? $site['domain'] : $site['domain'] . $path;
-    $isSwahili = $language === 'sw' || $path === '/sw';
+    $isSwahili = $language === 'sw' || $path === '/sw' || str_starts_with($path, '/sw/');
+    $englishPath = '/';
+    $swPath = '/sw';
+
+    if ($isSwahili) {
+        $englishPath = $path === '/sw' ? '/' : substr($path, 3);
+        $englishPath = $englishPath === '' ? '/' : $englishPath;
+        $swPath = $path;
+    } else {
+        $englishPath = $path;
+        $swPath = $path === '/' ? '/sw' : '/sw' . $path;
+    }
+
+    $absoluteCanonical = absolute_url($site, $path);
+    $displayTitle = str_contains($title, $site['name']) ? $title : $title . ' | ' . $site['name'];
+    $locale = $isSwahili ? 'sw_TZ' : 'en_US';
     $nav = $isSwahili ? [
         '/sw' => 'Mwanzo',
-        '/services' => 'Huduma',
-        '/solutions' => 'Suluhisho',
-        '/projects' => 'Miradi',
-        '/faq' => 'Maswali',
-        '/contact' => 'Mawasiliano',
+        '/sw/about' => 'Kuhusu',
+        '/sw/services' => 'Huduma',
+        '/sw/solutions' => 'Suluhisho',
+        '/sw/projects' => 'Miradi',
+        '/sw/faq' => 'Maswali',
+        '/sw/contact' => 'Mawasiliano',
     ] : $site['nav'];
     ?>
 <!DOCTYPE html>
@@ -48,15 +70,64 @@ function render_header(array $site, string $title, string $description, string $
 <head>
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
-    <title><?= htmlspecialchars($title) ?> | <?= htmlspecialchars($site['name']) ?></title>
+    <title><?= htmlspecialchars($displayTitle) ?></title>
     <meta name="description" content="<?= htmlspecialchars($description) ?>">
+    <meta name="keywords" content="<?= htmlspecialchars($site['keywords']) ?>">
+    <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1">
+    <meta name="author" content="<?= htmlspecialchars($site['name']) ?>">
+    <meta name="theme-color" content="#132238">
     <link rel="canonical" href="<?= htmlspecialchars($canonical) ?>">
-    <link rel="alternate" hreflang="en" href="<?= htmlspecialchars($site['domain']) ?>">
-    <link rel="alternate" hreflang="sw" href="<?= htmlspecialchars($site['domain'] . '/sw') ?>">
+    <link rel="alternate" hreflang="en" href="<?= htmlspecialchars(absolute_url($site, $englishPath)) ?>">
+    <link rel="alternate" hreflang="sw" href="<?= htmlspecialchars(absolute_url($site, $swPath)) ?>">
+    <link rel="alternate" hreflang="x-default" href="<?= htmlspecialchars(absolute_url($site, $englishPath)) ?>">
+    <meta property="og:site_name" content="<?= htmlspecialchars($site['name']) ?>">
+    <meta property="og:type" content="website">
+    <meta property="og:locale" content="<?= htmlspecialchars($locale) ?>">
+    <meta property="og:title" content="<?= htmlspecialchars($displayTitle) ?>">
+    <meta property="og:description" content="<?= htmlspecialchars($description) ?>">
+    <meta property="og:url" content="<?= htmlspecialchars($absoluteCanonical) ?>">
+    <meta name="twitter:card" content="summary">
+    <meta name="twitter:title" content="<?= htmlspecialchars($displayTitle) ?>">
+    <meta name="twitter:description" content="<?= htmlspecialchars($description) ?>">
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Space+Grotesk:wght@500;700&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="/assets/css/site.css">
+    <script type="application/ld+json">
+<?= json_encode([
+        '@context' => 'https://schema.org',
+        '@type' => 'ProfessionalService',
+        '@id' => $site['domain'] . '/#organization',
+        'name' => $site['name'],
+        'url' => $site['domain'],
+        'email' => $site['email'],
+        'telephone' => $site['phone'],
+        'description' => $site['tagline'],
+        'areaServed' => ['Tanzania', 'East Africa', 'Remote'],
+        'knowsAbout' => [
+            'Software development',
+            'Website design and development',
+            'IT support',
+            'Hosting and cPanel deployment',
+            'Infrastructure and security',
+            'Digital transformation',
+        ],
+        'sameAs' => [],
+    ], JSON_UNESCAPED_SLASHES | JSON_UNESCAPED_UNICODE | JSON_PRETTY_PRINT) ?>
+    </script>
+    <script type="application/ld+json">
+<?= json_encode([
+        '@context' => 'https://schema.org',
+        '@type' => 'WebSite',
+        '@id' => $site['domain'] . '/#website',
+        'name' => $site['name'],
+        'url' => $site['domain'],
+        'publisher' => [
+            '@id' => $site['domain'] . '/#organization',
+        ],
+        'inLanguage' => $isSwahili ? 'sw' : 'en',
+    ], JSON_UNESCAPED_SLASHES | JSON_UNESCAPED_UNICODE | JSON_PRETTY_PRINT) ?>
+    </script>
 </head>
 <body>
 <div class="site-shell">
@@ -78,10 +149,10 @@ function render_header(array $site, string $title, string $description, string $
                     <a href="<?= htmlspecialchars($href) ?>"<?= $path === rtrim($href, '/') || ($href === '/' && $path === '/') ? ' class="active"' : '' ?>><?= htmlspecialchars($label) ?></a>
                 <?php endforeach; ?>
                 <span class="language-switch" aria-label="Language">
-                    <a href="/"<?= !$isSwahili ? ' class="active"' : '' ?>>EN</a>
-                    <a href="/sw"<?= $isSwahili ? ' class="active"' : '' ?>>SW</a>
+                    <a href="<?= htmlspecialchars($englishPath) ?>"<?= !$isSwahili ? ' class="active"' : '' ?>>EN</a>
+                    <a href="<?= htmlspecialchars($swPath) ?>"<?= $isSwahili ? ' class="active"' : '' ?>>SW</a>
                 </span>
-                <a class="button button-sm" href="/contact"><?= htmlspecialchars($isSwahili ? 'Omba Ushauri' : 'Request Consultation') ?></a>
+                <a class="button button-sm" href="<?= htmlspecialchars($isSwahili ? '/sw/contact' : '/contact') ?>"><?= htmlspecialchars($isSwahili ? 'Omba Ushauri' : 'Request Consultation') ?></a>
             </nav>
         </div>
     </header>
@@ -91,7 +162,8 @@ function render_header(array $site, string $title, string $description, string $
 
 function render_footer(array $site): void
 {
-    $isSwahili = current_path() === '/sw';
+    $path = current_path();
+    $isSwahili = $path === '/sw' || str_starts_with($path, '/sw/');
     ?>
     </main>
     <footer class="site-footer">
@@ -108,15 +180,15 @@ function render_footer(array $site): void
             </div>
             <div>
                 <h3><?= htmlspecialchars($isSwahili ? 'Kurasa' : 'Pages') ?></h3>
-                <a href="<?= htmlspecialchars($isSwahili ? '/sw' : '/about') ?>"><?= htmlspecialchars($isSwahili ? 'Mwanzo' : 'About') ?></a>
-                <a href="/services"><?= htmlspecialchars($isSwahili ? 'Huduma' : 'Services') ?></a>
-                <a href="/projects"><?= htmlspecialchars($isSwahili ? 'Miradi' : 'Projects') ?></a>
-                <a href="/contact"><?= htmlspecialchars($isSwahili ? 'Mawasiliano' : 'Contact') ?></a>
+                <a href="<?= htmlspecialchars($isSwahili ? '/sw/about' : '/about') ?>"><?= htmlspecialchars($isSwahili ? 'Kuhusu' : 'About') ?></a>
+                <a href="<?= htmlspecialchars($isSwahili ? '/sw/services' : '/services') ?>"><?= htmlspecialchars($isSwahili ? 'Huduma' : 'Services') ?></a>
+                <a href="<?= htmlspecialchars($isSwahili ? '/sw/projects' : '/projects') ?>"><?= htmlspecialchars($isSwahili ? 'Miradi' : 'Projects') ?></a>
+                <a href="<?= htmlspecialchars($isSwahili ? '/sw/contact' : '/contact') ?>"><?= htmlspecialchars($isSwahili ? 'Mawasiliano' : 'Contact') ?></a>
             </div>
             <div>
                 <h3><?= htmlspecialchars($isSwahili ? 'Sheria' : 'Legal') ?></h3>
-                <a href="/privacy"><?= htmlspecialchars($isSwahili ? 'Sera ya Faragha' : 'Privacy Policy') ?></a>
-                <a href="/terms"><?= htmlspecialchars($isSwahili ? 'Masharti ya Huduma' : 'Terms of Service') ?></a>
+                <a href="<?= htmlspecialchars($isSwahili ? '/sw/privacy' : '/privacy') ?>"><?= htmlspecialchars($isSwahili ? 'Sera ya Faragha' : 'Privacy Policy') ?></a>
+                <a href="<?= htmlspecialchars($isSwahili ? '/sw/terms' : '/terms') ?>"><?= htmlspecialchars($isSwahili ? 'Masharti ya Huduma' : 'Terms of Service') ?></a>
             </div>
             <div>
                 <h3><?= htmlspecialchars($isSwahili ? 'Mawasiliano' : 'Contact') ?></h3>

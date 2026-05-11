@@ -6,7 +6,7 @@ require __DIR__ . '/includes/site.php';
 
 render_header(
     $site,
-    'Privacy Policy',
+    'Privacy Policy for Website, Apps and Software Services',
     'Read the VigourTech privacy policy for websites, mobile apps, software platforms, and client enquiries.'
 );
 ?>

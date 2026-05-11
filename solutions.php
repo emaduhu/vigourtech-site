@@ -6,8 +6,8 @@ require __DIR__ . '/includes/site.php';
 
 render_header(
     $site,
-    'Solutions',
-    'See how VigourTech structures delivery across discovery, design, development, deployment, and ongoing IT support.'
+    'Software, Website and IT Support Delivery Solutions',
+    'See how VigourTech structures software, website, infrastructure, deployment, and ongoing IT support work across discovery, design, build, launch, and support.'
 );
 ?>
 <section class="page-hero">
