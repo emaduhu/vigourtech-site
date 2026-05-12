@@ -35,7 +35,7 @@ function current_path(): string
     return rtrim($path, '/') === '' ? '/' : rtrim($path, '/');
 }
 
-function render_header(array $site, string $title, string $description, string $language = 'en'): void
+function render_header(array $site, string $title, string $description, string $language = 'en', string $robots = 'index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1'): void
 {
     $path = current_path();
     $canonical = $path === '/' ? $site['domain'] : $site['domain'] . $path;
@@ -73,7 +73,7 @@ function render_header(array $site, string $title, string $description, string $
     <title><?= htmlspecialchars($displayTitle) ?></title>
     <meta name="description" content="<?= htmlspecialchars($description) ?>">
     <meta name="keywords" content="<?= htmlspecialchars($site['keywords']) ?>">
-    <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1">
+    <meta name="robots" content="<?= htmlspecialchars($robots) ?>">
     <meta name="author" content="<?= htmlspecialchars($site['name']) ?>">
     <meta name="theme-color" content="#132238">
     <link rel="canonical" href="<?= htmlspecialchars($canonical) ?>">
