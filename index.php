@@ -26,6 +26,37 @@ render_hero(
     ]
 );
 ?>
+<section class="section download-section">
+    <div class="container">
+        <div class="download-banner reveal">
+            <div class="download-copy">
+                <span class="eyebrow">Nearest Technician App</span>
+                <h2>Download the Android app for faster technician requests.</h2>
+                <p>Install the Nearest Technician APK directly from VigourTech and use it to connect service requests with technical support workflows.</p>
+                <?php render_nearest_technician_download_form(); ?>
+                <div class="hero-actions download-secondary-actions">
+                    <a class="button-secondary" href="/nearest-technician">View App Details</a>
+                </div>
+            </div>
+            <div class="download-device" aria-hidden="true">
+                <div class="phone-frame">
+                    <div class="phone-speaker"></div>
+                    <div class="phone-screen">
+                        <span class="app-badge">NT</span>
+                        <strong>Nearest Technician</strong>
+                        <small>Android APK</small>
+                        <div class="signal-lines">
+                            <span></span>
+                            <span></span>
+                            <span></span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
 <section class="section">
     <div class="container">
         <div class="section-head reveal">

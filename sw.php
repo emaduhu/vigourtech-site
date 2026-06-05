@@ -29,6 +29,37 @@ render_hero(
     'Mifumo mizuri ya kidijitali yenye msaada wa kuaminika nyuma yake.'
 );
 ?>
+<section class="section download-section">
+    <div class="container">
+        <div class="download-banner reveal">
+            <div class="download-copy">
+                <span class="eyebrow">Nearest Technician App</span>
+                <h2>Pakua app ya Android kwa maombi ya technician kwa haraka.</h2>
+                <p>Sakinisha Nearest Technician APK moja kwa moja kutoka VigourTech ili kuunganisha maombi ya huduma na mtiririko wa msaada wa kiufundi.</p>
+                <?php render_nearest_technician_download_form('sw'); ?>
+                <div class="hero-actions download-secondary-actions">
+                    <a class="button-secondary" href="/sw/nearest-technician">Tazama Maelezo</a>
+                </div>
+            </div>
+            <div class="download-device" aria-hidden="true">
+                <div class="phone-frame">
+                    <div class="phone-speaker"></div>
+                    <div class="phone-screen">
+                        <span class="app-badge">NT</span>
+                        <strong>Nearest Technician</strong>
+                        <small>Android APK</small>
+                        <div class="signal-lines">
+                            <span></span>
+                            <span></span>
+                            <span></span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
 <section class="section">
     <div class="container">
         <div class="section-head reveal">

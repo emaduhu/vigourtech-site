@@ -42,6 +42,14 @@
         <xhtml:link rel="alternate" hreflang="sw" href="https://vigourtech.net/sw/projects"/>
     </url>
     <url>
+        <loc>https://vigourtech.net/nearest-technician</loc>
+        <lastmod>2026-06-05</lastmod>
+        <changefreq>weekly</changefreq>
+        <priority>0.85</priority>
+        <xhtml:link rel="alternate" hreflang="en" href="https://vigourtech.net/nearest-technician"/>
+        <xhtml:link rel="alternate" hreflang="sw" href="https://vigourtech.net/sw/nearest-technician"/>
+    </url>
+    <url>
         <loc>https://vigourtech.net/faq</loc>
         <lastmod>2026-05-11</lastmod>
         <changefreq>monthly</changefreq>
@@ -112,6 +120,14 @@
         <priority>0.7</priority>
         <xhtml:link rel="alternate" hreflang="en" href="https://vigourtech.net/projects"/>
         <xhtml:link rel="alternate" hreflang="sw" href="https://vigourtech.net/sw/projects"/>
+    </url>
+    <url>
+        <loc>https://vigourtech.net/sw/nearest-technician</loc>
+        <lastmod>2026-06-05</lastmod>
+        <changefreq>weekly</changefreq>
+        <priority>0.8</priority>
+        <xhtml:link rel="alternate" hreflang="en" href="https://vigourtech.net/nearest-technician"/>
+        <xhtml:link rel="alternate" hreflang="sw" href="https://vigourtech.net/sw/nearest-technician"/>
     </url>
     <url>
         <loc>https://vigourtech.net/sw/faq</loc>

@@ -9,10 +9,16 @@ Lightweight PHP company website for `https://vigourtech.net`, designed for share
 - `/services`
 - `/solutions`
 - `/projects`
+- `/nearest-technician`
 - `/faq`
 - `/contact`
 - `/privacy`
 - `/terms`
+
+## App Downloads
+
+- Nearest Technician APK page: `/nearest-technician`
+- Download requests are password-gated through `/download-nearest-technician`.
 
 ## Deploy on cPanel
 

@@ -9,12 +9,17 @@ $site = [
     'phone' => '+255 752 160 150',
     'tagline' => 'Software development, IT support, website design, infrastructure, and digital operations for growing businesses.',
     'keywords' => 'VigourTech, IT services Tanzania, software development Tanzania, website design Tanzania, IT support, cPanel deployment, business software, digital transformation',
+    'downloads' => [
+        'nearest_technician_apk' => 'https://nt.vigourtech.net/nearest-technician.apk',
+        'nearest_technician_password' => '123456',
+    ],
     'nav' => [
         '/' => 'Home',
         '/about' => 'About',
         '/services' => 'Services',
         '/solutions' => 'Solutions',
         '/projects' => 'Projects',
+        '/nearest-technician' => 'Download',
         '/faq' => 'FAQ',
         '/contact' => 'Contact',
     ],
@@ -30,6 +35,23 @@ function current_path(): string
     $path = parse_url($_SERVER['REQUEST_URI'] ?? '/', PHP_URL_PATH);
     if ($path === null || $path === '') {
         return '/';
+    }
+
+    if (str_ends_with($path, '.php')) {
+        $file = basename($path);
+        $name = substr($file, 0, -4);
+
+        if ($name === 'index') {
+            return '/';
+        }
+
+        if (str_starts_with($name, 'sw-')) {
+            $name = substr($name, 3);
+
+            return $name === '' ? '/sw' : '/sw/' . $name;
+        }
+
+        return '/' . $name;
     }
 
     return rtrim($path, '/') === '' ? '/' : rtrim($path, '/');
@@ -61,6 +83,7 @@ function render_header(array $site, string $title, string $description, string $
         '/sw/services' => 'Huduma',
         '/sw/solutions' => 'Suluhisho',
         '/sw/projects' => 'Miradi',
+        '/sw/nearest-technician' => 'Pakua',
         '/sw/faq' => 'Maswali',
         '/sw/contact' => 'Mawasiliano',
     ] : $site['nav'];
@@ -160,6 +183,53 @@ function render_header(array $site, string $title, string $description, string $
 <?php
 }
 
+function render_nearest_technician_download_form(string $language = 'en'): void
+{
+    $isSwahili = $language === 'sw';
+    $status = $_GET['download'] ?? '';
+    $returnTo = current_path();
+    ?>
+    <form id="nearest-technician-download" class="download-form" method="post" action="/download-nearest-technician">
+        <label>
+            <span><?= htmlspecialchars($isSwahili ? 'Password ya kupakua' : 'Download password') ?></span>
+            <input
+                type="password"
+                name="download_password"
+                inputmode="numeric"
+                autocomplete="off"
+                required
+                placeholder="<?= htmlspecialchars($isSwahili ? 'Weka password' : 'Enter password') ?>"
+            >
+        </label>
+        <input type="hidden" name="return_to" value="<?= htmlspecialchars($returnTo) ?>">
+        <button class="button button-download" type="submit"><?= htmlspecialchars($isSwahili ? 'Pakua APK' : 'Download APK') ?></button>
+        <?php if ($status === 'invalid'): ?>
+            <p class="download-feedback" role="alert"><?= htmlspecialchars($isSwahili ? 'Password si sahihi. APK haijapakuliwa.' : 'Incorrect password. The APK was not downloaded.') ?></p>
+        <?php endif; ?>
+    </form>
+<?php
+}
+
+function sanitize_download_return_path(string $returnTo): string
+{
+    $path = parse_url($returnTo, PHP_URL_PATH);
+    if (!is_string($path) || $path === '' || !str_starts_with($path, '/') || str_starts_with($path, '//')) {
+        return '/nearest-technician';
+    }
+
+    $path = rtrim($path, '/') === '' ? '/' : rtrim($path, '/');
+    $allowedPaths = ['/', '/sw', '/nearest-technician', '/sw/nearest-technician'];
+
+    return in_array($path, $allowedPaths, true) ? $path : '/nearest-technician';
+}
+
+function redirect_to_download_return_path(string $returnTo, string $status): void
+{
+    $path = sanitize_download_return_path($returnTo);
+    header('Location: ' . $path . '?download=' . rawurlencode($status) . '#nearest-technician-download', true, 303);
+    exit;
+}
+
 function render_footer(array $site): void
 {
     $path = current_path();
@@ -183,6 +253,7 @@ function render_footer(array $site): void
                 <a href="<?= htmlspecialchars($isSwahili ? '/sw/about' : '/about') ?>"><?= htmlspecialchars($isSwahili ? 'Kuhusu' : 'About') ?></a>
                 <a href="<?= htmlspecialchars($isSwahili ? '/sw/services' : '/services') ?>"><?= htmlspecialchars($isSwahili ? 'Huduma' : 'Services') ?></a>
                 <a href="<?= htmlspecialchars($isSwahili ? '/sw/projects' : '/projects') ?>"><?= htmlspecialchars($isSwahili ? 'Miradi' : 'Projects') ?></a>
+                <a href="<?= htmlspecialchars($isSwahili ? '/sw/nearest-technician' : '/nearest-technician') ?>"><?= htmlspecialchars($isSwahili ? 'Pakua App' : 'Download App') ?></a>
                 <a href="<?= htmlspecialchars($isSwahili ? '/sw/contact' : '/contact') ?>"><?= htmlspecialchars($isSwahili ? 'Mawasiliano' : 'Contact') ?></a>
             </div>
             <div>
