@@ -66,4 +66,7 @@ render_header(
         </div>
     </div>
 </section>
-<?php render_footer($site); ?>
+<?php
+render_nearest_technician_cta();
+render_footer($site);
+?>

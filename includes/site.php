@@ -19,7 +19,6 @@ $site = [
         '/services' => 'Services',
         '/solutions' => 'Solutions',
         '/projects' => 'Projects',
-        '/nearest-technician' => 'Download',
         '/faq' => 'FAQ',
         '/contact' => 'Contact',
     ],
@@ -83,10 +82,11 @@ function render_header(array $site, string $title, string $description, string $
         '/sw/services' => 'Huduma',
         '/sw/solutions' => 'Suluhisho',
         '/sw/projects' => 'Miradi',
-        '/sw/nearest-technician' => 'Pakua',
         '/sw/faq' => 'Maswali',
         '/sw/contact' => 'Mawasiliano',
     ] : $site['nav'];
+    $downloadPath = $isSwahili ? '/sw/nearest-technician' : '/nearest-technician';
+    $contactPath = $isSwahili ? '/sw/contact' : '/contact';
     ?>
 <!DOCTYPE html>
 <html lang="<?= htmlspecialchars($isSwahili ? 'sw' : 'en') ?>">
@@ -175,7 +175,8 @@ function render_header(array $site, string $title, string $description, string $
                     <a href="<?= htmlspecialchars($englishPath) ?>"<?= !$isSwahili ? ' class="active"' : '' ?>>EN</a>
                     <a href="<?= htmlspecialchars($swPath) ?>"<?= $isSwahili ? ' class="active"' : '' ?>>SW</a>
                 </span>
-                <a class="button button-sm" href="<?= htmlspecialchars($isSwahili ? '/sw/contact' : '/contact') ?>"><?= htmlspecialchars($isSwahili ? 'Omba Ushauri' : 'Request Consultation') ?></a>
+                <a class="button button-sm button-nav-download<?= $path === $downloadPath ? ' active' : '' ?>" href="<?= htmlspecialchars($downloadPath) ?>"><?= htmlspecialchars($isSwahili ? 'Pakua App' : 'Download App') ?></a>
+                <a class="button button-sm" href="<?= htmlspecialchars($contactPath) ?>"><?= htmlspecialchars($isSwahili ? 'Omba Ushauri' : 'Request Consultation') ?></a>
             </nav>
         </div>
     </header>
@@ -210,6 +211,30 @@ function render_nearest_technician_download_form(string $language = 'en'): void
 <?php
 }
 
+function render_nearest_technician_cta(string $language = 'en'): void
+{
+    $isSwahili = $language === 'sw';
+    ?>
+    <section class="section app-cta-section">
+        <div class="container">
+            <div class="app-cta-card reveal">
+                <div class="app-cta-copy">
+                    <span class="eyebrow"><?= htmlspecialchars($isSwahili ? 'Nearest Technician App' : 'Nearest Technician App') ?></span>
+                    <h2><?= htmlspecialchars($isSwahili ? 'Pakua app ya technician bila kuondoka kwenye ukurasa huu.' : 'Download the technician app without leaving this page.') ?></h2>
+                    <p><?= htmlspecialchars($isSwahili ? 'Weka password ya kupakua ili kupata APK rasmi ya Android kwa maombi ya huduma na mitiririko ya msaada wa kiufundi.' : 'Enter the download password to get the official Android APK for service requests and support workflows.') ?></p>
+                    <?php render_nearest_technician_download_form($language); ?>
+                </div>
+                <div class="app-cta-points" aria-label="<?= htmlspecialchars($isSwahili ? 'Faida za app' : 'App benefits') ?>">
+                    <span><?= htmlspecialchars($isSwahili ? 'Android APK' : 'Android APK') ?></span>
+                    <span><?= htmlspecialchars($isSwahili ? 'Inalindwa kwa password' : 'Password-gated') ?></span>
+                    <span><?= htmlspecialchars($isSwahili ? 'Msaada wa huduma' : 'Service support') ?></span>
+                </div>
+            </div>
+        </div>
+    </section>
+<?php
+}
+
 function sanitize_download_return_path(string $returnTo): string
 {
     $path = parse_url($returnTo, PHP_URL_PATH);
@@ -218,7 +243,16 @@ function sanitize_download_return_path(string $returnTo): string
     }
 
     $path = rtrim($path, '/') === '' ? '/' : rtrim($path, '/');
-    $allowedPaths = ['/', '/sw', '/nearest-technician', '/sw/nearest-technician'];
+    $allowedPaths = [
+        '/',
+        '/sw',
+        '/services',
+        '/sw/services',
+        '/projects',
+        '/sw/projects',
+        '/nearest-technician',
+        '/sw/nearest-technician',
+    ];
 
     return in_array($path, $allowedPaths, true) ? $path : '/nearest-technician';
 }

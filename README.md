@@ -19,6 +19,7 @@ Lightweight PHP company website for `https://vigourtech.net`, designed for share
 
 - Nearest Technician APK page: `/nearest-technician`
 - Download requests are password-gated through `/download-nearest-technician`.
+- The app download is promoted from the main navigation plus relevant service and project pages.
 
 ## Deploy on cPanel
 

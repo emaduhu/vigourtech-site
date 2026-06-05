@@ -173,6 +173,26 @@ main {
     padding: 0.8rem 1.1rem;
 }
 
+.site-nav .button-sm {
+    color: #fff;
+    font-size: 0.88rem;
+    white-space: nowrap;
+}
+
+.site-nav .button-nav-download {
+    background: linear-gradient(135deg, var(--teal), var(--ink));
+    box-shadow: 0 10px 26px rgba(15, 118, 110, 0.22);
+}
+
+.site-nav .button-sm.active,
+.site-nav a.button-sm:hover {
+    color: #fff;
+}
+
+.site-nav .button-nav-download.active {
+    box-shadow: 0 0 0 3px rgba(15, 118, 110, 0.16), 0 10px 26px rgba(15, 118, 110, 0.22);
+}
+
 .button:hover,
 .button-secondary:hover,
 .button-sm:hover {
@@ -566,6 +586,67 @@ p {
     margin-top: 0.8rem;
 }
 
+.app-cta-section {
+    padding-top: 0;
+}
+
+.app-cta-card {
+    position: relative;
+    overflow: hidden;
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(220px, 0.42fr);
+    align-items: center;
+    gap: 2rem;
+    padding: clamp(1.6rem, 4vw, 2.5rem);
+    border-radius: 32px;
+    background:
+        radial-gradient(circle at 92% 16%, rgba(15, 118, 110, 0.16), transparent 28%),
+        linear-gradient(135deg, rgba(255, 255, 255, 0.9), rgba(255, 248, 242, 0.78));
+    border: 1px solid rgba(19, 34, 56, 0.08);
+    box-shadow: var(--shadow);
+    backdrop-filter: blur(20px);
+}
+
+.app-cta-card::before {
+    content: "";
+    position: absolute;
+    right: -90px;
+    bottom: -110px;
+    width: 280px;
+    height: 280px;
+    border-radius: 50%;
+    background: rgba(217, 108, 47, 0.12);
+}
+
+.app-cta-copy,
+.app-cta-points {
+    position: relative;
+    z-index: 1;
+}
+
+.app-cta-copy h2 {
+    max-width: 16ch;
+}
+
+.app-cta-copy p {
+    max-width: 62ch;
+}
+
+.app-cta-points {
+    display: grid;
+    gap: 0.8rem;
+}
+
+.app-cta-points span {
+    display: block;
+    padding: 0.95rem 1rem;
+    border-radius: 18px;
+    color: var(--teal);
+    background: rgba(15, 118, 110, 0.08);
+    border: 1px solid rgba(15, 118, 110, 0.12);
+    font-weight: 800;
+}
+
 .download-device {
     display: grid;
     place-items: center;
@@ -896,6 +977,7 @@ textarea {
     .split-grid,
     .download-banner,
     .download-page-grid,
+    .app-cta-card,
     .contact-grid,
     .footer-grid,
     .faq-grid,
